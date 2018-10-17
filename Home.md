@@ -23,6 +23,10 @@ expect {
         failed "Tester REPL prompt"
     }
 }
+# kill the flterm so it doesn't hang around and muck with the next process                                                                                                              
+set tpid [exp_pid -i $spawn_id]
+exec kill -9 $tpid
+
 ```
 The above loop starts flterm (an interactive serial terminal, you could also use minicom, etc.) and then sends a CR/LF once every second for up to 10 seconds or until it gets the prompt "TESTER_NX8D" which in this case is the shell prompt of the firmware running on the DUT.
 
